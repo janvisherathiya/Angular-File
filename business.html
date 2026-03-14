@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html ng-app="businessApp">
+<head>
+
+<meta charset="UTF-8">
+<title>GrowFast Solutions</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6fb;
+}
+
+/* HEADER */
+
+header{
+background:#0d47a1;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#bbdefb;
+}
+
+/* HERO */
+
+.hero{
+background:linear-gradient(90deg,#1976d2,#42a5f5);
+color:white;
+text-align:center;
+padding:60px 20px;
+}
+
+/* SLIDER */
+
+.slider img{
+width:80%;
+height:350px;
+border-radius:10px;
+margin-top:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* CONTAINER */
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+/* FEATURES */
+
+.features{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.feature-box{
+background:white;
+padding:20px;
+width:220px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+cursor:pointer;
+transition:0.3s;
+}
+
+.feature-box:hover{
+transform:scale(1.05);
+}
+
+.feature-detail{
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+width:60%;
+margin:auto;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* SERVICES */
+
+.services{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:20px;
+width:220px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.service-detail{
+background:#f1f3f9;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+}
+
+/* TEAM */
+
+.team{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.team-card{
+background:white;
+padding:20px;
+width:200px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.team-card img{
+width:100%;
+border-radius:50%;
+}
+
+/* TESTIMONIAL */
+
+.testimonial{
+background:white;
+padding:20px;
+width:60%;
+margin:auto;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* CONTACT */
+
+.form-box{
+background:white;
+padding:30px;
+width:320px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:10px;
+padding:8px;
+border:none;
+background:#1976d2;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:disabled{
+background:#9fa8da;
+}
+
+.error{
+color:red;
+font-size:14px;
+}
+
+.success{
+color:green;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>GrowFast Solutions</h2>
+
+<nav>
+<a href="#!/">Home</a>
+<a href="#!/about">About</a>
+<a href="#!/services">Services</a>
+<a href="#!/contact">Contact</a>
+</nav>
+
+</header>
+
+<div ng-view></div>
+
+<footer>
+© 2026 GrowFast Solutions
+</footer>
+
+<script>
+
+var app = angular.module("businessApp",["ngRoute"]);
+
+/* ROUTING */
+
+app.config(function($routeProvider){
+
+$routeProvider
+
+.when("/",{
+
+template:`
+
+<div class="hero">
+
+<h1>We Help Businesses Grow 🚀</h1>
+
+<div class="slider">
+<img ng-src="{{images[currentImage]}}">
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>Our Features</h2>
+
+<div class="features">
+
+<div class="feature-box" ng-click="showDetail('fast')">
+<h3>Fast Development</h3>
+<p>Modern websites</p>
+</div>
+
+<div class="feature-box" ng-click="showDetail('design')">
+<h3>Creative Design</h3>
+<p>Professional UI</p>
+</div>
+
+<div class="feature-box" ng-click="showDetail('growth')">
+<h3>Business Growth</h3>
+<p>Digital marketing</p>
+</div>
+
+</div>
+
+<div class="feature-detail" ng-show="selectedFeature">
+
+<h2>{{featureTitle}}</h2>
+<p>{{featureDesc}}</p>
+
+</div>
+
+</div>
+
+`,
+
+controller:"HomeController"
+
+})
+
+.when("/about",{
+
+template:`
+
+<div class="container">
+
+<h2>About Us</h2>
+
+<p>
+GrowFast Solutions is a digital company helping businesses grow with
+technology and smart strategies.
+</p>
+
+<h2>Our Team</h2>
+
+<div class="team">
+
+<div class="team-card">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<h3>John</h3>
+<p>Web Developer</p>
+</div>
+
+<div class="team-card">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h3>Sarah</h3>
+<p>UI Designer</p>
+</div>
+
+<div class="team-card">
+<img src="https://randomuser.me/api/portraits/men/55.jpg">
+<h3>Michael</h3>
+<p>Marketing Expert</p>
+</div>
+
+</div>
+
+<h2 style="margin-top:40px">Testimonials</h2>
+
+<div class="testimonial">
+
+<p>"GrowFast Solutions helped our business grow online. Highly recommended!"</p>
+
+<b>- Client Review</b>
+
+</div>
+
+</div>
+
+`
+
+})
+
+.when("/services",{
+
+template:`
+
+<div class="container">
+
+<h2>Our Services</h2>
+
+<div class="services">
+
+<div class="card" ng-repeat="s in services">
+
+<h3>{{s.title}}</h3>
+
+<p>{{s.short}}</p>
+
+<button ng-click="toggleService($index)">
+{{s.show ? "Hide Details" : "Read More"}}
+</button>
+
+<div class="service-detail" ng-show="s.show">
+<p>{{s.detail}}</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`,
+
+controller:"ServiceController"
+
+})
+
+.when("/contact",{
+
+template:`
+
+<div class="container">
+
+<h2>Contact Us</h2>
+
+<div class="form-box">
+
+<form name="contactForm" ng-submit="sendMessage(contactForm)" novalidate>
+
+<input type="text" placeholder="Your Name" ng-model="user.name" required>
+
+<input type="email" placeholder="Email" ng-model="user.email" name="email" required>
+
+<div class="error" ng-show="contactForm.email.$touched && contactForm.email.$invalid">
+Invalid Email
+</div>
+
+<input type="tel" placeholder="Phone" ng-model="user.phone" name="phone"
+ng-pattern="/^[0-9]{10}$/" required>
+
+<div class="error" ng-show="contactForm.phone.$invalid && contactForm.phone.$touched">
+Enter valid 10 digit phone number
+</div>
+
+<button type="submit" ng-disabled="contactForm.$invalid">Send Message</button>
+
+</form>
+
+<p class="success" ng-if="successMsg">
+Message Sent Successfully ✅
+</p>
+
+</div>
+
+</div>
+
+`,
+
+controller:"ContactController"
+
+})
+
+.otherwise({redirectTo:"/"});
+
+});
+
+/* HOME */
+
+app.controller("HomeController",function($scope,$interval){
+
+$scope.images=[
+"https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+"https://images.unsplash.com/photo-1551434678-e076c223a692",
+"https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+];
+
+$scope.currentImage=0;
+
+$interval(function(){
+$scope.currentImage=($scope.currentImage+1)%$scope.images.length;
+},3000);
+
+$scope.showDetail=function(type){
+
+$scope.selectedFeature=true;
+
+if(type=="fast"){
+$scope.featureTitle="Fast Development";
+$scope.featureDesc="We create fast and responsive websites.";
+}
+
+if(type=="design"){
+$scope.featureTitle="Creative Design";
+$scope.featureDesc="Beautiful UI/UX design for modern websites.";
+}
+
+if(type=="growth"){
+$scope.featureTitle="Business Growth";
+$scope.featureDesc="Digital marketing strategies to grow business.";
+}
+
+};
+
+});
+
+/* SERVICES */
+
+app.controller("ServiceController",function($scope){
+
+$scope.services=[
+
+{
+title:"Web Development",
+short:"Modern responsive websites",
+detail:"We build secure responsive websites.",
+show:false
+},
+
+{
+title:"Digital Marketing",
+short:"Grow your brand",
+detail:"SEO social media marketing and ads.",
+show:false
+},
+
+{
+title:"Business Consulting",
+short:"Smart strategies",
+detail:"Helping businesses improve productivity.",
+show:false
+}
+
+];
+
+$scope.toggleService=function(index){
+$scope.services[index].show=!$scope.services[index].show;
+};
+
+});
+
+/* CONTACT */
+
+app.controller("ContactController",function($scope){
+
+$scope.user={};
+
+$scope.sendMessage=function(form){
+
+if(form.$valid){
+
+$scope.successMsg=true;
+
+$scope.user={};
+
+form.$setPristine();
+form.$setUntouched();
+
+}
+
+};
+
+});
+
+</script>
+
+</body>
+</html>
